@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Mời Lễ Tốt Nghiệp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <img
+      src="https://res.cloudinary.com/dvazxxprl/image/upload/v1768124763/unnamed_1_rqvwmk.jpg"
+      alt="Decoration"
+      class="side-decoration left"
+    />
+    <img
+      src="https://res.cloudinary.com/dvazxxprl/image/upload/v1768124317/da3ef922-98ff-464a-a5bf-e9f094839d02.png"
+      alt="Decoration"
+      class="side-decoration right"
+    />
+    <div class="container">
+      <div class="header">
+        <h1>Thiệp Mời Lễ Tốt Nghiệp</h1>
+        <p>Graduation Ceremony Invitation</p>
+      </div>
+
+      <div class="content">
+        <div class="photo-section">
+          <div class="photo-container">
+            <img
+              src="https://res.cloudinary.com/dvazxxprl/image/upload/v1768119536/b4457ce0-146a-4836-bbf6-b7b89e758bb6.png"
+              alt="Ảnh tốt nghiệp"
+              class="graduation-photo"
+            />
+          </div>
+          <div class="student-name">TRỌNG TÌNH</div>
+        </div>
+        <div
+          class="guest-name"
+          style="
+            text-align: center;
+            font-size: 1.3em;
+            color: #764ba2;
+            margin: 20px 0;
+            font-style: italic;
+          "
+        >
+          Gửi đến: <span id="guestName">bạn</span> thân mến ❤️
+        </div>
+
+        <div class="greeting">
+          <h2>Kính mời... à nhầm, Thân mời!</h2>
+          <p>
+            Sau 4 năm "vật lộn" với bài tập, deadline và caffeine, cuối cùng thì
+            tôi cũng TỐT NGHIỆP rồi! 🎉
+          </p>
+          <p>
+            Tôi xin trân trọng mời bạn đến chứng kiến khoảnh khắc lịch sử này -
+            khi tôi chính thức được "thả" ra đời làm người lớn (dù vẫn chưa biết
+            thuế là gì).
+          </p>
+        </div>
+
+        <div class="funny-quote">
+          "Tốt nghiệp không có nghĩa là tôi đã học xong, mà là trường không còn
+          gì để dạy tôi nữa... hoặc tôi đã hết tiền trả học phí!"
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="details">
+          <div class="detail-item">
+            <span class="icon">📅</span>
+            <strong>Thời gian:</strong>
+            <span>2:30 Chiều, Thứ Sáu, ngày 16/01/2026</span>
+          </div>
+          <div class="detail-item">
+            <span class="icon">📍</span>
+            <strong>Địa điểm:</strong>
+            <span>03 Quang Trung, Q. Hải Châu, Tp. Đà Nẵng</span>
+          </div>
+          <div class="detail-item">
+            <span class="icon">🎓</span>
+            <strong>Chương trình:</strong>
+            <span> Cử nhân Công nghệ phần mềm</span>
+          </div>
+          <div class="detail-item">
+            <span class="icon">👔</span>
+            <strong>Trang phục:</strong>
+            <span>Gì cũng được, miễn đẹp là được</span>
+          </div>
+          <div class="detail-item">
+            <span class="icon">🎁</span>
+            <strong>Quà tặng:</strong>
+            <span>Sự hiện diện của bạn là quà quý nhất...! Rứa thâu </span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer">
+          <p>
+            <strong>Không đùa đâu, tôi thực sự mong bạn đến lắm! 🥺</strong>
+          </p>
+
+          <p>📞 Gọi/Nhắn tin: 0984 099 320</p>
+          <p>
+            ✉️ Facebook:
+            <a href="https://www.facebook.com/lqttdz">Trọng Tình</a>
+          </p>
+          <p style="margin-top: 20px; font-size: 0.9em; font-style: italic">
+            P/S: Sau lễ có chi đó thì tới đó tính. Hihi! 🍕🎂
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup-overlay" id="popup">
+      <div class="popup-content">
+        <button class="popup-close" id="btnClose">×</button>
+        <h2>Xác nhận tham dự 🎉</h2>
+        <p>
+          Này <span id="popupGuestName">bạn</span> ơi!<br />Bạn có đến dự lễ tốt
+          nghiệp của mình không? 🥺
+        </p>
+        <div class="popup-buttons">
+          <button class="popup-btn btn-yes" id="btnYes">
+            CÓ, chắc chắn rồi! 🎊
+          </button>
+          <button class="popup-btn btn-no" id="btnNo">Không... 😢</button>
+        </div>
+        <div class="popup-message" id="popupMessage"></div>
+      </div>
+    </div>
+  </body>
+  <script>
+    // Lấy tên từ URL parameter
+    function getNameFromURL() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const name = urlParams.get("name");
+      return name || "bạn";
+    }
+
+    // Cập nhật tên khách mời khi trang load
+    window.addEventListener("DOMContentLoaded", function () {
+      const name = getNameFromURL();
+      const guestNameElement = document.getElementById("guestName");
+      const popupGuestName = document.getElementById("popupGuestName");
+
+      if (guestNameElement) {
+        guestNameElement.textContent = name;
+      }
+
+      if (popupGuestName) {
+        popupGuestName.textContent = name;
+      }
+    });
+
+    // Kiểm tra khi scroll đến cuối trang
+    let popupShown = false;
+    window.addEventListener("scroll", function () {
+      if (popupShown) return;
+
+      const scrollTop =
+        window.pageYOffset || document.documentElement.scrollTop;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+
+      // Kiểm tra nếu scroll gần đến cuối (còn 100px nữa là hết)
+      if (scrollTop + windowHeight >= documentHeight - 100) {
+        document.getElementById("popup").classList.add("active");
+        popupShown = true;
+      }
+    });
+
+    // Các câu hài hước khi bấm Không
+    const funnyMessages = [
+      "Ơ, bấm nhầm rồi phải không? 🤔",
+      "Chắc là tay trượt thôi, thử lại đi! 😏",
+      "Nghiêm túc đấy à? Nút KIA kìa! 👉",
+      "Bạn đùa tớ à? Bấm CÓ đi mà! 😤",
+      "Tớ biết bạn đang đùa mà~ 😊",
+      "Ủa bạn làm tớ buồn rồi đấy! 🥺",
+      "Nút KHÔNG bị hỏng rồi, bấm nút CÓ đi! 🔧",
+      "Tớ sẽ khóc đấy nhé... 😭",
+      "Bạn thật sự muốn làm tớ thất vọng sao? 💔",
+      "Lần cuối cùng thôi, bấm CÓ điiiii! 🙏",
+    ];
+
+    let noClickCount = 0;
+    const btnNo = document.getElementById("btnNo");
+    const btnYes = document.getElementById("btnYes");
+    const btnClose = document.getElementById("btnClose");
+    const popupMessage = document.getElementById("popupMessage");
+    const popup = document.getElementById("popup");
+
+    // Khi CLICK nút KHÔNG - nút sẽ chạy trốn
+    btnNo.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const popupContent = document.querySelector(".popup-content");
+      const contentRect = popupContent.getBoundingClientRect();
+
+      // Random vị trí trong popup
+      const maxX = contentRect.width - 150;
+      const maxY = contentRect.height - 100;
+      const randomX = Math.random() * maxX - maxX / 2;
+      const randomY = Math.random() * maxY - maxY / 2;
+
+      btnNo.style.position = "relative";
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+      // Hiển thị message hài hước
+      if (noClickCount < funnyMessages.length) {
+        popupMessage.textContent = funnyMessages[noClickCount];
+        noClickCount++;
+      } else {
+        popupMessage.textContent =
+          funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+      }
+    });
+
+    // Khi bấm CÓ - CHỈ CÓ NÚT NÀY MỚI TẮT ĐƯỢC POPUP
+    btnYes.addEventListener("click", function () {
+      popupMessage.style.color = "#4CAF50";
+      popupMessage.textContent =
+        "🎉 Yeahhh! Cảm ơn bạn nhiều lắm! Hẹn gặp bạn nhé! 🥰";
+
+      setTimeout(function () {
+        popup.classList.remove("active");
+      }, 2000);
+    });
+
+    // Khi bấm nút X - KHÔNG LÀM GÌ CẢ, chỉ hiện thông báo
+    btnClose.addEventListener("click", function () {
+      popupMessage.textContent = "😏 Không đóng được đâu! Phải trả lời CÓ đã!";
+      popupMessage.style.color = "#ff6b6b";
+    });
+
+    // Click ra ngoài - CŨNG KHÔNG ĐÓNG ĐƯỢC
+    popup.addEventListener("click", function (e) {
+      if (e.target === popup) {
+        popupMessage.textContent = "😤 Không thoát được đâu nhé! Bấm CÓ đi!";
+        popupMessage.style.color = "#ff6b6b";
+      }
+    });
+  </script>
+</html>
